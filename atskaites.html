@@ -24,7 +24,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
   <link rel="stylesheet" href="m3-theme.css" />
   <script>
@@ -82,6 +82,68 @@
     }
 
     #printMount { display: none; }
+    .print-sheet-page {
+      page-break-after: always;
+      break-after: page;
+      width: 190mm;
+      height: 268mm;
+      overflow: hidden;
+      padding-top: 8px;
+    }
+    .print-fit { transform-origin: top left; width: max-content; }
+
+    .print-sheet-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .print-file-tag {
+      font-family: 'Roboto', sans-serif;
+      font-size: 9pt;
+      color: #666666;
+      text-align: right;
+      margin-bottom: 4px;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 13.5pt;
+      color: #000000;
+    }
+
+    .report-table td {
+      padding: 3px 6px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .report-header-row td {
+      border-bottom: 3px double #000000;
+      padding-bottom: 6px;
+    }
+
+    .report-title {
+      font-size: 17pt;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .report-code {
+      font-size: 14pt;
+      text-align: right;
+    }
+
+    .num-cell { text-align: right; }
+    .label-right { text-align: right; }
+
+    .price-cell {
+      font-family: Arial, sans-serif;
+      font-size: 10pt;
+      text-align: right;
+    }
+
 
     @media print {
       @page {
@@ -108,64 +170,6 @@
         width: 100%;
       }
 
-      .print-sheet-page {
-        page-break-after: always;
-        break-after: page;
-        width: 100%;
-        padding-top: 8px;
-      }
-
-      .print-sheet-page:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
-
-      .print-file-tag {
-        font-family: 'Roboto', sans-serif;
-        font-size: 9pt;
-        color: #666666;
-        text-align: right;
-        margin-bottom: 4px;
-      }
-
-      .report-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-family: 'Times New Roman', Times, serif;
-        font-size: 13.5pt;
-        color: #000000;
-      }
-
-      .report-table td {
-        padding: 3px 6px;
-        vertical-align: middle;
-        white-space: nowrap;
-      }
-
-      .report-header-row td {
-        border-bottom: 3px double #000000;
-        padding-bottom: 6px;
-      }
-
-      .report-title {
-        font-size: 17pt;
-        font-weight: bold;
-        text-align: left;
-      }
-
-      .report-code {
-        font-size: 14pt;
-        text-align: right;
-      }
-
-      .num-cell { text-align: right; }
-      .label-right { text-align: right; }
-
-      .price-cell {
-        font-family: Arial, sans-serif;
-        font-size: 10pt;
-        text-align: right;
-      }
     }
   </style>
 </head>
@@ -274,28 +278,40 @@
       <div class="tab-panel" id="panelPrint">
         <div class="m3-card-filled">
           <div>
-            <label class="m3-field-label" for="printFilesInput">IZVĒLIETIES VIENU VAI VAIRĀKUS .XLSX / .XLS FAILUS</label>
+            <label class="m3-field-label" for="printFilesInput">DRUKAS RINDA: .XLSX / .XLS / .XLSM / .XLSB</label>
             <div class="m3-dropzone" id="printDropArea" onclick="document.getElementById('printFilesInput').click()">
               <div class="m3-dropzone-info">
                 <span class="material-symbols-rounded m3-dropzone-icon">folder_open</span>
                 <div class="m3-dropzone-text-wrap">
-                  <span class="m3-file-name" id="printFilesLabel">Nav izvēlēti faili</span>
-                  <span class="m3-file-sub">Varat iezīmēt vairākus failus vienlaikus</span>
+                  <span class="m3-file-name" id="printFilesLabel">Ievelciet failus šeit vai izvēlieties</span>
+                  <span class="m3-file-sub">Faili tiek pievienoti rindai; drukā visas lapas (sheet)</span>
                 </div>
               </div>
               <div class="m3-dropzone-actions">
-                <button type="button" class="m3-btn-tonal">Izvēlēties failus</button>
+                <button type="button" class="m3-btn-tonal">Pievienot failus</button>
               </div>
             </div>
-            <input type="file" id="printFilesInput" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple />
+            <input type="file" id="printFilesInput" accept=".xlsx,.xls,.xlsm,.xlsb,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple />
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <label class="m3-field-label" style="margin:0" id="queueLabel">Drukas rinda (0)</label>
+              <button type="button" class="m3-btn-tonal" onclick="clearPrintQueue()">Notīrīt sarakstu</button>
+            </div>
             <ul class="m3-file-list" id="selectedPrintList"></ul>
+          </div>
+
+          <div>
+            <label class="m3-field-label" for="copiesSelect">KOPIJAS</label>
+            <select id="copiesSelect" class="m3-outlined-input" style="max-width:120px"></select>
           </div>
         </div>
 
         <div class="m3-actions-row">
           <div class="m3-chip">
             <span class="material-symbols-rounded">description</span>
-            <span>Katrs sheet = 1 A4 lapa (Printeris / PDF)</span>
+            <span>Katrs sheet = tieši 1 A4 lapa (lielie tiek samazināti)</span>
           </div>
 
           <button type="button" class="m3-btn-filled" id="printAllBtn" onclick="printSelectedWorkbooks()">
@@ -327,6 +343,8 @@
     if (sub) sub.textContent = 'Atbalsta .xlsx un .xls failus';
     if (clr) clr.classList.remove('visible');
   }
+
+  window.addEventListener('DOMContentLoaded', () => { if (location.hash === '#print') switchTab('print'); });
 
   // Ciļņu pārslēgšana
   function switchTab(tabName) {
@@ -375,31 +393,61 @@
   setupFileInput('kodsFile', 'kodsDropArea', 'kodsFileName');
   setupFileInput('realizFile', 'realizDropArea', 'realizFileName');
 
-  // Vairāku failu izvēle drukai
+  // Drukas rinda (kā darbvirsmas printera programmā): faili krājas, tos var izņemt pa vienam
+  const PRINT_EXT = /\.(xlsx|xls|xlsm|xlsb)$/i;
   const printInput = document.getElementById('printFilesInput');
   const printDropArea = document.getElementById('printDropArea');
-  const printFilesLabel = document.getElementById('printFilesLabel');
   const selectedPrintList = document.getElementById('selectedPrintList');
+  const copiesSelect = document.getElementById('copiesSelect');
+  let printQueue = [];
+  for (let i = 1; i <= 20; i++) copiesSelect.add(new Option(i, i));
 
-  function updatePrintFilesUI(files) {
+  function addToPrintQueue(files) {
+    let skipped = 0;
+    for (const f of Array.from(files || [])) {
+      if (!PRINT_EXT.test(f.name)) { skipped++; continue; }
+      if (!printQueue.some(q => q.name === f.name && q.size === f.size && q.lastModified === f.lastModified)) printQueue.push(f);
+    }
+    renderPrintQueue();
+    if (skipped) showM3Snackbar(`Izlaisti ${skipped} faili, kas nav Excel`);
+  }
+
+  function removeFromPrintQueue(i) { printQueue.splice(i, 1); renderPrintQueue(); }
+  function clearPrintQueue() {
+    printQueue = [];
+    document.getElementById('printMount').innerHTML = '';
+    renderPrintQueue();
+  }
+
+  function renderPrintQueue() {
+    document.getElementById('queueLabel').textContent = `Drukas rinda (${printQueue.length})`;
     selectedPrintList.innerHTML = '';
-    if (!files || files.length === 0) {
-      printFilesLabel.textContent = 'Nav izvēlēti faili (varat iezīmēt vairākus failus vienlaikus)';
-      printFilesLabel.classList.remove('selected');
+    if (!printQueue.length) {
+      const li = document.createElement('li');
+      li.style.color = 'var(--md-sys-color-on-surface-variant)';
+      li.textContent = 'Saraksts šobrīd ir tukšs';
+      selectedPrintList.appendChild(li);
       return;
     }
-
-    printFilesLabel.textContent = `Izvēlēti ${files.length} faili drukai`;
-    printFilesLabel.classList.add('selected');
-
-    Array.from(files).forEach(f => {
+    printQueue.forEach((f, i) => {
       const li = document.createElement('li');
-      li.innerHTML = `<span>📄 ${escapeHtml(f.name)}</span><span style="color:#666; font-size:12px;">${(f.size / 1024).toFixed(1)} KB</span>`;
+      const name = document.createElement('span');
+      name.textContent = '📊 ' + f.name;
+      const size = document.createElement('span');
+      size.style.cssText = 'font-size:12px; opacity:.7; white-space:nowrap;';
+      size.textContent = (f.size / 1024).toFixed(1) + ' KB';
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'm3-clear-file-btn visible';
+      btn.title = 'Noņemt'; btn.setAttribute('aria-label', 'Noņemt ' + f.name);
+      btn.innerHTML = '<span class="material-symbols-rounded">close</span>';
+      btn.onclick = () => removeFromPrintQueue(i);
+      li.append(name, size, btn);
       selectedPrintList.appendChild(li);
     });
   }
+  renderPrintQueue();
 
-  printInput.addEventListener('change', () => updatePrintFilesUI(printInput.files));
+  printInput.addEventListener('change', () => { addToPrintQueue(printInput.files); printInput.value = ''; });
 
   ['dragenter', 'dragover'].forEach(evt => {
     printDropArea.addEventListener(evt, (e) => {
@@ -415,12 +463,7 @@
     });
   });
 
-  printDropArea.addEventListener('drop', (e) => {
-    if (e.dataTransfer.files.length > 0) {
-      printInput.files = e.dataTransfer.files;
-      updatePrintFilesUI(printInput.files);
-    }
-  });
+  printDropArea.addEventListener('drop', (e) => addToPrintQueue(e.dataTransfer.files));
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -428,6 +471,25 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  // Katru sheet ietilpina vienā A4 lapā: ja saturs lielāks, to proporcionāli samazina
+  function fitSheetsToA4(pages) {
+    const mount = document.getElementById('printMount');
+    mount.style.cssText = 'display:block; position:absolute; left:-10000px; top:0; visibility:hidden;';
+    let tiny = 0;
+    for (const pg of pages) {
+      const fit = pg.querySelector('.print-fit');
+      const tag = pg.querySelector('.print-file-tag');
+      fit.style.transform = '';
+      const availW = pg.clientWidth;
+      const availH = pg.clientHeight - tag.offsetHeight - 12;
+      const scale = Math.min(1, availW / fit.scrollWidth, availH / fit.scrollHeight);
+      if (scale < 1) { fit.style.transform = `scale(${scale})`; }
+      if (scale < 0.45) tiny++;
+    }
+    mount.style.cssText = '';
+    return tiny;
   }
 
   // =====================================================================
@@ -440,15 +502,17 @@
     statusBox.innerHTML = '';
     printMount.innerHTML = '';
 
-    if (!printInput.files || printInput.files.length === 0) {
+    if (!printQueue.length) {
       showError('Lūdzu izvēlieties vismaz vienu Excel (.xlsx / .xls) failu drukāšanai!', statusBox);
       return;
     }
 
     try {
-      let totalSheetsCount = 0;
-
-      for (const file of Array.from(printInput.files)) {
+      const copies = Math.max(1, parseInt(copiesSelect.value, 10) || 1);
+      const errors = [];
+      const sheetPages = [];
+      for (const file of printQueue) {
+        try {
         const buffer = await file.arrayBuffer();
         const workbook = XLSX.read(buffer, { type: 'array' });
 
@@ -458,7 +522,6 @@
           const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
           if (!rows || rows.length === 0) continue;
 
-          totalSheetsCount++;
           const pageDiv = document.createElement('div');
           pageDiv.className = 'print-sheet-page';
 
@@ -471,16 +534,16 @@
           const table = document.createElement('table');
           table.className = 'report-table';
 
-          const maxRows = Math.min(rows.length, 25);
-          for (let r = 0; r < maxRows; r++) {
+          const colCount = rows.reduce((m, row) => Math.max(m, row.length), 8);
+          for (let r = 0; r < rows.length; r++) {
             const rowData = rows[r] || [];
             const tr = document.createElement('tr');
             if (r === 0) {
               tr.className = 'report-header-row';
             }
 
-            // Nodrošinām 8 kolonnas (A-H)
-            for (let c = 0; c < 8; c++) {
+            // Vismaz 8 kolonnas (A-H), neko nenogriežot
+            for (let c = 0; c < colCount; c++) {
               const td = document.createElement('td');
               const cellVal = rowData[c] !== undefined ? String(rowData[c]) : '';
               td.textContent = cellVal === '' ? '\u00A0' : cellVal;
@@ -502,18 +565,29 @@
             table.appendChild(tr);
           }
 
-          pageDiv.appendChild(table);
-          printMount.appendChild(pageDiv);
+          const fit = document.createElement('div');
+          fit.className = 'print-fit';
+          fit.appendChild(table);
+          pageDiv.appendChild(fit);
+          sheetPages.push(pageDiv);
+        }
+        } catch (err) {
+          errors.push(`${file.name}: ${err.message || err}`);
         }
       }
+      // Kopijas: visa komplekta atkārtojumi pēc kārtas
+      sheetPages.forEach(pg => printMount.appendChild(pg));
+      const tiny = fitSheetsToA4(sheetPages);
+      for (let c = 1; c < copies; c++) sheetPages.forEach(pg => printMount.appendChild(pg.cloneNode(true)));
+      const totalSheetsCount = sheetPages.length;
 
       if (totalSheetsCount === 0) {
-        showError('Izvēlētajos failos netika atrastas darba lapas ar datiem!', statusBox);
+        showError(errors.length ? errors.map(escapeHtml).join("<br>") : 'Izvēlētajos failos netika atrastas darba lapas ar datiem!', statusBox);
         return;
       }
 
-      statusBox.className = 'm3-banner success'; statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); showM3Snackbar('Atskaites veiksmīgi uzģenerētas!');;
-      statusBox.innerHTML = `<strong>Sagatavots drukai!</strong> Kopā <strong>${totalSheetsCount}</strong> darba lapas (sheet) no <strong>${printInput.files.length}</strong> failiem. Atveras drukas logs...`;
+      statusBox.className = 'm3-banner success'; statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); showM3Snackbar('Sagatavots drukai');
+      statusBox.innerHTML = `<strong>Sagatavots drukai!</strong> Kopā <strong>${totalSheetsCount}</strong> darba lapas no <strong>${printQueue.length}</strong> failiem × <strong>${copies}</strong> kopijas. Atveras drukas logs...` + (tiny ? `<p style="margin-top:8px">Uzmanību: ${tiny} lapas ir ļoti lielas un samazinātas zem 45%, teksts var būt grūti salasāms.</p>` : '') + (errors.length ? `<p style="margin-top:8px"><strong>Neizdevās nolasīt:</strong> ${errors.map(escapeHtml).join('<br>')}</p>` : '');
 
       // Neliela aizture, lai pārlūks paspēj uzzīmēt tabulas pirms drukas dialoga atvēršanas
       setTimeout(() => {
@@ -572,32 +646,62 @@
     }
 
     const firstRowUpper = rows[0].slice(0, 5).map(v => String(v ?? '').trim().toUpperCase());
-    const dNum = Number(rows[0][3]);
     const headerKeywords = ['KLIENTS', 'KODS', 'NOSAUKUMS', 'DAUDZUMS', 'SUMMA', 'CLIENT', 'CODE', 'QTY', 'AMOUNT'];
-    const isHeader = firstRowUpper.some(v => headerKeywords.includes(v)) || isNaN(dNum) || String(rows[0][3]).trim() === '';
+    const isHeader = firstRowUpper.some(v => headerKeywords.includes(v)) || Number.isNaN(parseNum(rows[0][3]));
 
-    const startIdx = isHeader ? 1 : 0;
     const records = [];
-
-    for (let i = startIdx; i < rows.length; i++) {
+    for (let i = isHeader ? 1 : 0; i < rows.length; i++) {
       const r = rows[i];
-      const klients = String(r[0] ?? '').trim();
       const kods = String(r[1] ?? '').trim();
-      const nosaukums = String(r[2] ?? '').trim();
-      const daudzums = parseFloat(String(r[3] ?? '0').replace(',', '.')) || 0;
-      const summa = parseFloat(String(r[4] ?? '0').replace(',', '.')) || 0;
-
-      if (kods !== '') {
-        records.push({
-          KLIENTS: klients,
-          KODS: kods,
-          NOSAUKUMS: nosaukums,
-          Daudzums: daudzums,
-          SUMMA: summa
-        });
+      if (kods === '') continue;
+      const daudzums = parseNum(r[3] === '' ? 0 : r[3]);
+      const summa = parseNum(r[4] === '' ? 0 : r[4]);
+      if (Number.isNaN(daudzums) || Number.isNaN(summa)) {
+        throw new Error(`REALIZ faila ${i + 1}. rindā nevar nolasīt skaitli: daudzums "${r[3]}", summa "${r[4]}".`);
       }
+      records.push({
+        KLIENTS: String(r[0] ?? '').trim(),
+        KODS: kods,
+        NOSAUKUMS: String(r[2] ?? '').trim(),
+        Daudzums: daudzums,
+        SUMMA: summa
+      });
     }
     return records;
+  }
+
+  // "1 200", "1 234,50", "1.234,50", "1,234.50", "12,5"; neskaidru vērtību noraida
+  function parseNum(value) {
+    if (typeof value === 'number') return value;
+    let s = String(value ?? '').replace(/[\s€]/g, '').replace(/^\u2212/, '-');
+    if (/^-?\d{1,3}(\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^-?\d{1,3}(,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, '');
+    else s = s.replace(',', '.');
+    return /^-?(\d+(\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN;
+  }
+
+  // Klientu grupas: viena vieta, kur tās labot
+  function clientGroup(name) {
+    const n = name.toLowerCase();
+    if (['mūkusala', 'poligrāfijas', 'pnb print'].some(k => n.includes(k))) return 'tiraza';
+    if (n.includes('latvijas pasts')) return 'abonenti';
+    if (n.includes('preses serviss')) return 'preses';
+    return null;
+  }
+
+  function reportWarnings(code, rows) {
+    const unknown = {};
+    const sum = { tiraza: 0, abonenti: 0, iedots: 0 };
+    for (const r of rows) {
+      const g = clientGroup(r.KLIENTS);
+      if (!g) unknown[r.KLIENTS] = (unknown[r.KLIENTS] || 0) + r.Daudzums;
+      else if (g !== 'preses') sum[g] += r.Daudzums;
+      else if (r.Daudzums > 0) sum.iedots += r.Daudzums;
+    }
+    const out = Object.entries(unknown).map(([k, q]) => `${code}: neatpazīts klients "${k || '(tukšs)'}" (${q} gab.), nav ieskaitīts nevienā grupā un var nonākt "Reklāmā"`);
+    const rest = sum.tiraza - sum.abonenti - sum.iedots;
+    if (rest < 0) out.push(`${code}: abonenti un iedotie pārsniedz tirāžu par ${-rest} gab.`);
+    return out;
   }
 
   function parseProductInfo(rawTitle, code) {
@@ -648,12 +752,12 @@
     let psAtgrieztsSum = 0;
 
     for (const row of prodRows) {
-      const klientsLow = row.KLIENTS.toLowerCase();
-      if (klientsLow.includes('mūkusala') || klientsLow.includes('poligrāfijas') || klientsLow.includes('pnb print')) {
+      const group = clientGroup(row.KLIENTS);
+      if (group === 'tiraza') {
         tiraza += row.Daudzums;
-      } else if (klientsLow.includes('latvijas pasts')) {
+      } else if (group === 'abonenti') {
         abonenti += row.Daudzums;
-      } else if (klientsLow.includes('preses serviss')) {
+      } else if (group === 'preses') {
         if (row.Daudzums > 0) {
           psIedotsQty += row.Daudzums;
           psIedotsSum += row.SUMMA;
@@ -923,7 +1027,7 @@
 
         const usedTabNames = new Set();
         for (const item of gData.items) {
-          let tabName = String(item.sheetTab).slice(0, 31);
+          let tabName = String(item.sheetTab).replace(/[\\/?*\[\]:]/g, '-').slice(0, 31);
           let counter = 1;
           const baseTab = tabName;
           while (usedTabNames.has(tabName)) {
@@ -937,7 +1041,10 @@
         }
 
         const buffer = await wb.xlsx.writeBuffer();
-        generatedFiles.push({ filename, buffer });
+        const stem = filename.slice(0, -5).slice(0, 120);
+        let unique = `${stem}.xlsx`;
+        for (let n = 2; generatedFiles.some(f => f.filename.toLowerCase() === unique.toLowerCase()); n++) unique = `${stem}_${n}.xlsx`;
+        generatedFiles.push({ filename: unique, buffer });
       }
 
       if (generatedFiles.length === 1) {
@@ -957,15 +1064,19 @@
 
       let htmlMsg = `<strong>Pabeigts!</strong> Veiksmīgi uzģenerēti <strong>${generatedFiles.length}</strong> Excel faili (noformēti 1 A4 lapai):<ul>`;
       for (const f of generatedFiles) {
-        htmlMsg += `<li>${f.filename}</li>`;
+        htmlMsg += `<li>${escapeHtml(f.filename)}</li>`;
       }
       htmlMsg += `</ul>`;
 
       if (skipped.length > 0) {
-        htmlMsg += `<p style="margin-top:8px; font-size:13px;"><strong>Netika atrasti dati šādiem kodiem (${skipped.length}):</strong> ${skipped.join(', ')}</p>`;
+        htmlMsg += `<p style="margin-top:8px; font-size:13px;"><strong>Netika atrasti dati šādiem kodiem (${skipped.length}):</strong> ${escapeHtml(skipped.join(', '))}</p>`;
+      }
+      const warnings = Object.values(groups).flatMap(g => g.items.flatMap(it => reportWarnings(it.code, it.prodRows)));
+      if (warnings.length > 0) {
+        htmlMsg += `<p style="margin-top:8px;"><strong>⚠ Pārbaudiet (${warnings.length}):</strong></p><ul>${warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`;
       }
 
-      statusBox.className = 'm3-banner success'; statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); showM3Snackbar('Atskaites veiksmīgi uzģenerētas!');;
+      statusBox.className = 'm3-banner success'; statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); showM3Snackbar(warnings.length ? `Gatavs, bet ir brīdinājumi: ${warnings.length}` : 'Atskaites veiksmīgi uzģenerētas!');
       statusBox.innerHTML = htmlMsg;
 
     } catch (err) {
@@ -978,7 +1089,7 @@
 
   function showError(msg, box) {
     box.className = 'm3-banner error'; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });;
-    box.innerHTML = `<strong>Kļūda:</strong> ${msg}`;
+    box.innerHTML = `<strong>Kļūda:</strong> ${escapeHtml(msg)}`;
   }
 
   function triggerDownload(blob, filename) {
