@@ -1,13 +1,6 @@
-# Darba rīku portāls — Google Material Design 3 & Android UX
+# Darba rīku portāls (Material 3 PWA — v10)
 
-Visas lapas ir pārveidotas vienotā **Google Material Design 3 (M3)** dizaina sistēmā un optimizētas lietošanai uz **Android viedtālruņiem** un datoriem:
-
-## Failu saraksts
-- `index.html` — Portāla sākumlapa ar navigācijas kartītēm un gaišā/tumšā režīma pārslēgu.
-- `atskaites.html` — Pārdošanas atskaišu veidotājs (Excel) un masveida drukas rinda (vairāki faili, kopijas, visas lapas) A4 izdrukai/PDF.
-- `rekini.html` — PDF rēķinu korektora saskarne.
-- `rekini-core.js` — apstrāde: īsta dzēšana, tabulu apvienošana, summu pārbaude (dompdf rēķini, arī vairākās lapās).
-- `font-dejavu.js` — fonts līguma numuram un kopsummai (PDF tiek iegults tikai vajadzīgais).
-- `sw.js` — bezsaistes kešs.
-- `m3-theme.css` — Vienotais Material Design 3 stila kodols (48dp skārienmērķi, `100dvh` mobilais izkārtojums, Light/Dark režīms, M3 Snackbar).
-- `manifest.json` — PWA konfigurācija, lai Android Chrome pārlūkā portālu varētu pievienot telefona sākuma ekrānam (*Add to Home Screen*) kā pilnvērtīgu aplikāciju.
+## Uzlabojumi (v10)
+- **Iebūvēti SVG simboli (`m3-icons.js`):** Visas ikonas visās 3 lapās (`index.html`, `atskaites.html`, `rekini.html`) ielādējas 0 ms laikā bez ārējā Material Symbols fonta (novēršot neapstrādātu angļu vārdu rādīšanos un ekrānlasītāju troksni).
+- **Android Ergonomika un Accessibility:** Semantisks darba moduļu saraksts ar stieptām saitēm, pēdējā izmantotā moduļa birka, dinamisks `<meta name="theme-color">` režīmiem, haptiskā atgriezeniskā saite (`navigator.vibrate`) un `:focus-visible` rāmji.
+- **Service Worker (`sw.js`):** Atjaunināts kešs uz `darba-riki-m3-v10` (iekļaujot `m3-icons.js`).

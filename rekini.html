@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  
 
   <!-- pdf-lib, fontkit, JSZip un apstrādes kodols -->
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -30,46 +30,7 @@
   <script src="rekini-core.js"></script>
 
   <link rel="stylesheet" href="m3-theme.css" />
-  <script>
-  (function initTheme() {
-    const saved = localStorage.getItem('m3-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = saved || (prefersDark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
-  })();
-
-  function toggleM3Theme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('m3-theme', next);
-    const icon = document.getElementById('themeIcon');
-    if (icon) icon.textContent = next === 'dark' ? 'light_mode' : 'dark_mode';
-  }
-
-  let snackbarTimer = null;
-  function showM3Snackbar(text) {
-    let sb = document.getElementById('m3Snackbar');
-    if (!sb) {
-      sb = document.createElement('div');
-      sb.id = 'm3Snackbar';
-      sb.className = 'm3-snackbar';
-      document.body.appendChild(sb);
-    }
-    sb.textContent = text;
-    sb.classList.add('show');
-    clearTimeout(snackbarTimer);
-    snackbarTimer = setTimeout(() => {
-      sb.classList.remove('show');
-    }, 3500);
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const icon = document.getElementById('themeIcon');
-    if (icon) icon.textContent = current === 'dark' ? 'light_mode' : 'dark_mode';
-  });
-</script>
+  <script src="m3-icons.js"></script>
   <style>
     input[type="file"] { display: none; }
     .m3-actions-row {
@@ -99,15 +60,15 @@
   <header class="m3-top-app-bar">
     <div class="m3-top-bar-left">
       <a href="index.html" class="m3-icon-btn" title="Atpakaļ uz sākumlapu" aria-label="Atpakaļ">
-        <span class="material-symbols-rounded">arrow_back</span>
+        <svg class="m3-svg" aria-hidden="true"><use href="#i-back"/></svg>
       </a>
       <div class="m3-top-bar-title">
-        <span class="material-symbols-rounded" style="color: var(--md-sys-color-tertiary);">receipt_long</span>
+        <svg class="m3-svg" style="color: var(--md-sys-color-tertiary);" aria-hidden="true"><use href="#i-receipt"/></svg>
         <span>PDF rēķinu korektors</span>
       </div>
     </div>
-    <button type="button" class="m3-icon-btn" onclick="toggleM3Theme()" title="Pārslēgt gaišo / tumšo režīmu" aria-label="Pārslēgt motīvu">
-      <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+    <button type="button" class="m3-icon-btn" id="themeToggleBtn" aria-pressed="false" onclick="toggleM3Theme()" title="Pārslēgt gaišo / tumšo režīmu" aria-label="Pārslēgt motīvu">
+      <svg class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
     </button>
   </header>
 
@@ -123,15 +84,15 @@
           <label class="m3-field-label" for="ligumaNr">1. LĪGUMA NUMURS (ZEM PIRCĒJA ADRESES)</label>
           <div class="m3-segmented-group" role="group" aria-label="Līguma veids" style="margin-bottom: 12px;">
             <button type="button" class="m3-segment-btn active" id="btnLigRS" onclick="selectContractPreset('rs')">
-              <span class="material-symbols-rounded m3-segment-check">check</span>
+              <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
               <span>RS</span>
             </button>
             <button type="button" class="m3-segment-btn" id="btnLigCTD" onclick="selectContractPreset('ctd')">
-              <span class="material-symbols-rounded m3-segment-check">check</span>
+              <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
               <span>CTD</span>
             </button>
             <button type="button" class="m3-segment-btn" id="btnLigCits" onclick="selectContractPreset('cits')">
-              <span class="material-symbols-rounded m3-segment-check">check</span>
+              <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
               <span>Cits</span>
             </button>
           </div>
@@ -142,7 +103,7 @@
           <label class="m3-field-label" for="fileInput">2. PDF RĒĶINU FAILI</label>
           <div class="m3-dropzone" id="dropzone">
             <div class="m3-dropzone-info">
-              <span class="material-symbols-rounded m3-dropzone-icon">picture_as_pdf</span>
+              <svg class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-pdf"/></svg>
               <div class="m3-dropzone-text-wrap">
                 <span class="m3-file-name">Izvēlieties PDF rēķinus</span>
                 <span class="m3-file-sub" id="pdfDropSub">Var izvēlēties vienu vai vairākus PDF failus</span>
@@ -164,17 +125,17 @@
 
       <div class="m3-actions-row">
         <div class="m3-chip">
-          <span class="material-symbols-rounded">verified_user</span>
+          <svg class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
           <span>100% lokāla apstrāde pārlūkā</span>
         </div>
 
         <div class="m3-btn-group">
           <button type="button" class="m3-btn-outlined" id="btnClear" style="display:none;">
-            <span class="material-symbols-rounded" style="font-size: 18px;">delete_sweep</span>
+            <svg class="m3-svg m3-svg-sm" aria-hidden="true"><use href="#i-clear"/></svg>
             <span>Notīrīt</span>
           </button>
           <button type="button" class="m3-btn-filled" id="btnProcess" disabled>
-            <span class="material-symbols-rounded" style="font-size: 20px;">auto_fix_high</span>
+            <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-magic"/></svg>
             <span>Apstrādāt un lejupielādēt</span>
           </button>
         </div>
@@ -202,6 +163,7 @@
     };
 
     function selectContractPreset(type) {
+      m3Haptic(8);
       const inp = document.getElementById("ligumaNr");
       document.getElementById("btnLigRS").classList.toggle("active", type === "rs");
       document.getElementById("btnLigCTD").classList.toggle("active", type === "ctd");
@@ -351,7 +313,7 @@
       addList(`Apstrādāti (${results.length}), pārbaudiet summas:`, results.map(r => `${r.name}: ${r.info}`));
       resBox.className = "m3-banner " + (errors.length ? "error" : "success");
       resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      showM3Snackbar(errors.length ? `Kļūdas: ${errors.length}` : `Izlaboti ${results.length} PDF rēķini`);
+      m3Haptic(12); showM3Snackbar(errors.length ? `Kļūdas: ${errors.length}` : `Izlaboti ${results.length} PDF rēķini`);
     });
 
     function downloadBlob(blob, filename) {

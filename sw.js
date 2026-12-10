@@ -1,10 +1,11 @@
-const CACHE_NAME = 'darba-riki-m3-v9';
+const CACHE_NAME = 'darba-riki-m3-v10';
 const ASSETS = [
   './',
   './index.html',
   './atskaites.html',
   './rekini.html',
   './m3-theme.css',
+  './m3-icons.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

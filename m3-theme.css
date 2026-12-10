@@ -731,3 +731,36 @@ body {
     justify-content: center;
   }
 }
+
+
+/* ===== Built-in SVG Icons & Android Accessibility (v10) ===== */
+.m3-svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+.m3-svg-sm { width: 18px; height: 18px; }
+.m3-svg-md { width: 20px; height: 20px; }
+.m3-svg-lg { width: 26px; height: 26px; }
+
+.m3-top-app-bar {
+  padding-top: calc(8px + env(safe-area-inset-top, 0px));
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.m3-dropzone:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -20,53 +20,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  
 
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
   <link rel="stylesheet" href="m3-theme.css" />
-  <script>
-  (function initTheme() {
-    const saved = localStorage.getItem('m3-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = saved || (prefersDark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
-  })();
-
-  function toggleM3Theme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('m3-theme', next);
-    const icon = document.getElementById('themeIcon');
-    if (icon) icon.textContent = next === 'dark' ? 'light_mode' : 'dark_mode';
-  }
-
-  let snackbarTimer = null;
-  function showM3Snackbar(text) {
-    let sb = document.getElementById('m3Snackbar');
-    if (!sb) {
-      sb = document.createElement('div');
-      sb.id = 'm3Snackbar';
-      sb.className = 'm3-snackbar';
-      document.body.appendChild(sb);
-    }
-    sb.textContent = text;
-    sb.classList.add('show');
-    clearTimeout(snackbarTimer);
-    snackbarTimer = setTimeout(() => {
-      sb.classList.remove('show');
-    }, 3500);
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const icon = document.getElementById('themeIcon');
-    if (icon) icon.textContent = current === 'dark' ? 'light_mode' : 'dark_mode';
-  });
-</script>
+  <script src="m3-icons.js"></script>
   <style>
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
@@ -178,15 +139,15 @@
   <header class="m3-top-app-bar">
     <div class="m3-top-bar-left">
       <a href="index.html" class="m3-icon-btn" title="Atpakaļ uz sākumlapu" aria-label="Atpakaļ">
-        <span class="material-symbols-rounded">arrow_back</span>
+        <svg class="m3-svg" aria-hidden="true"><use href="#i-back"/></svg>
       </a>
       <div class="m3-top-bar-title">
-        <span class="material-symbols-rounded" style="color: var(--md-sys-color-primary);">analytics</span>
+        <svg class="m3-svg" style="color: var(--md-sys-color-primary);" aria-hidden="true"><use href="#i-analytics"/></svg>
         <span>Pārdošanas atskaites</span>
       </div>
     </div>
-    <button type="button" class="m3-icon-btn" onclick="toggleM3Theme()" title="Pārslēgt gaišo / tumšo režīmu" aria-label="Pārslēgt motīvu">
-      <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+    <button type="button" class="m3-icon-btn" id="themeToggleBtn" aria-pressed="false" onclick="toggleM3Theme()" title="Pārslēgt gaišo / tumšo režīmu" aria-label="Pārslēgt motīvu">
+      <svg class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
     </button>
   </header>
 
@@ -200,13 +161,13 @@
       <!-- M3 Segmented Buttons (48dp touch height + checkmark) -->
       <div class="m3-segmented-group" role="tablist">
         <button type="button" class="m3-segment-btn active" id="tabGenBtn" onclick="switchTab('gen')">
-          <span class="material-symbols-rounded m3-segment-check">check</span>
-          <span class="material-symbols-rounded m3-segment-icon" style="font-size: 18px;">table_chart</span>
+          <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
+          <svg class="m3-svg m3-svg-sm m3-segment-icon" aria-hidden="true"><use href="#i-table"/></svg>
           <span>Ģenerēt</span>
         </button>
         <button type="button" class="m3-segment-btn" id="tabPrintBtn" onclick="switchTab('print')">
-          <span class="material-symbols-rounded m3-segment-check">check</span>
-          <span class="material-symbols-rounded m3-segment-icon" style="font-size: 18px;">print</span>
+          <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
+          <svg class="m3-svg m3-svg-sm m3-segment-icon" aria-hidden="true"><use href="#i-print"/></svg>
           <span>Drukāt</span>
         </button>
       </div>
@@ -218,7 +179,7 @@
             <label class="m3-field-label" for="kodsFile">1. PRODUKTU KODU FAILS (KODI / KODS)</label>
             <div class="m3-dropzone" id="kodsDropArea" onclick="document.getElementById('kodsFile').click()">
               <div class="m3-dropzone-info">
-                <span class="material-symbols-rounded m3-dropzone-icon">tag</span>
+                <svg class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-tag"/></svg>
                 <div class="m3-dropzone-text-wrap">
                   <span class="m3-file-name" id="kodsFileName">Nav izvēlēts fails</span>
                   <span class="m3-file-sub" id="kodsFileNameSub">Atbalsta .xlsx un .xls failus</span>
@@ -226,7 +187,7 @@
               </div>
               <div class="m3-dropzone-actions">
                 <button type="button" class="m3-clear-file-btn" id="kodsFileClear" onclick="clearSingleInput(event, 'kodsFile', 'kodsFileName', 'Nav izvēlēts fails')" title="Noņemt failu" aria-label="Noņemt failu">
-                  <span class="material-symbols-rounded">close</span>
+                  <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <button type="button" class="m3-btn-tonal">Izvēlēties</button>
               </div>
@@ -238,7 +199,7 @@
             <label class="m3-field-label" for="realizFile">2. REALIZĀCIJAS DATU FAILS (REALIZ)</label>
             <div class="m3-dropzone" id="realizDropArea" onclick="document.getElementById('realizFile').click()">
               <div class="m3-dropzone-info">
-                <span class="material-symbols-rounded m3-dropzone-icon">table_view</span>
+                <svg class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-table"/></svg>
                 <div class="m3-dropzone-text-wrap">
                   <span class="m3-file-name" id="realizFileName">Nav izvēlēts fails</span>
                   <span class="m3-file-sub" id="realizFileNameSub">Atbalsta .xlsx un .xls failus</span>
@@ -246,7 +207,7 @@
               </div>
               <div class="m3-dropzone-actions">
                 <button type="button" class="m3-clear-file-btn" id="realizFileClear" onclick="clearSingleInput(event, 'realizFile', 'realizFileName', 'Nav izvēlēts fails')" title="Noņemt failu" aria-label="Noņemt failu">
-                  <span class="material-symbols-rounded">close</span>
+                  <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <button type="button" class="m3-btn-tonal">Izvēlēties</button>
               </div>
@@ -261,12 +222,12 @@
 
         <div class="m3-actions-row">
           <div class="m3-chip">
-            <span class="material-symbols-rounded">verified_user</span>
+            <svg class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
             <span>Dati paliek tikai jūsu ierīcē</span>
           </div>
 
           <button type="button" class="m3-btn-filled" id="generateBtn" onclick="processFiles()">
-            <span class="material-symbols-rounded" style="font-size: 20px;">download</span>
+            <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-download"/></svg>
             <span>Ģenerēt un lejupielādēt</span>
           </button>
         </div>
@@ -281,7 +242,7 @@
             <label class="m3-field-label" for="printFilesInput">DRUKAS RINDA: .XLSX / .XLS / .XLSM / .XLSB</label>
             <div class="m3-dropzone" id="printDropArea" onclick="document.getElementById('printFilesInput').click()">
               <div class="m3-dropzone-info">
-                <span class="material-symbols-rounded m3-dropzone-icon">folder_open</span>
+                <svg class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-folder"/></svg>
                 <div class="m3-dropzone-text-wrap">
                   <span class="m3-file-name" id="printFilesLabel">Ievelciet failus šeit vai izvēlieties</span>
                   <span class="m3-file-sub">Faili tiek pievienoti rindai; drukā visas lapas (sheet)</span>
@@ -310,12 +271,12 @@
 
         <div class="m3-actions-row">
           <div class="m3-chip">
-            <span class="material-symbols-rounded">description</span>
+            <svg class="m3-svg m3-svg-sm" aria-hidden="true"><use href="#i-doc"/></svg>
             <span>Katrs sheet = tieši 1 A4 lapa (lielie tiek samazināti)</span>
           </div>
 
           <button type="button" class="m3-btn-filled" id="printAllBtn" onclick="printSelectedWorkbooks()">
-            <span class="material-symbols-rounded" style="font-size: 20px;">print</span>
+            <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-print"/></svg>
             <span>Drukāt visus sheet-us</span>
           </button>
         </div>
@@ -348,6 +309,7 @@
 
   // Ciļņu pārslēgšana
   function switchTab(tabName) {
+    m3Haptic(8);
     document.getElementById('tabGenBtn').classList.toggle('active', tabName === 'gen');
     document.getElementById('tabPrintBtn').classList.toggle('active', tabName === 'print');
     document.getElementById('panelGen').classList.toggle('active', tabName === 'gen');
@@ -409,7 +371,7 @@
       if (!printQueue.some(q => q.name === f.name && q.size === f.size && q.lastModified === f.lastModified)) printQueue.push(f);
     }
     renderPrintQueue();
-    if (skipped) showM3Snackbar(`Izlaisti ${skipped} faili, kas nav Excel`);
+    if (skipped) m3Haptic(12); showM3Snackbar(`Izlaisti ${skipped} faili, kas nav Excel`);
   }
 
   function removeFromPrintQueue(i) { printQueue.splice(i, 1); renderPrintQueue(); }
@@ -439,7 +401,7 @@
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'm3-clear-file-btn visible';
       btn.title = 'Noņemt'; btn.setAttribute('aria-label', 'Noņemt ' + f.name);
-      btn.innerHTML = '<span class="material-symbols-rounded">close</span>';
+      btn.innerHTML = '<svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-close"/></svg>';
       btn.onclick = () => removeFromPrintQueue(i);
       li.append(name, size, btn);
       selectedPrintList.appendChild(li);
@@ -586,7 +548,7 @@
         return;
       }
 
-      statusBox.className = 'm3-banner success'; statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); showM3Snackbar('Sagatavots drukai');
+      statusBox.className = 'm3-banner success'; statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); m3Haptic(12); showM3Snackbar('Sagatavots drukai');
       statusBox.innerHTML = `<strong>Sagatavots drukai!</strong> Kopā <strong>${totalSheetsCount}</strong> darba lapas no <strong>${printQueue.length}</strong> failiem × <strong>${copies}</strong> kopijas. Atveras drukas logs...` + (tiny ? `<p style="margin-top:8px">Uzmanību: ${tiny} lapas ir ļoti lielas un samazinātas zem 45%, teksts var būt grūti salasāms.</p>` : '') + (errors.length ? `<p style="margin-top:8px"><strong>Neizdevās nolasīt:</strong> ${errors.map(escapeHtml).join('<br>')}</p>` : '');
 
       // Neliela aizture, lai pārlūks paspēj uzzīmēt tabulas pirms drukas dialoga atvēršanas
@@ -1076,7 +1038,7 @@
         htmlMsg += `<p style="margin-top:8px;"><strong>⚠ Pārbaudiet (${warnings.length}):</strong></p><ul>${warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`;
       }
 
-      statusBox.className = 'm3-banner success'; statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); showM3Snackbar(warnings.length ? `Gatavs, bet ir brīdinājumi: ${warnings.length}` : 'Atskaites veiksmīgi uzģenerētas!');
+      statusBox.className = 'm3-banner success'; statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); m3Haptic(12); showM3Snackbar(warnings.length ? `Gatavs, bet ir brīdinājumi: ${warnings.length}` : 'Atskaites veiksmīgi uzģenerētas!');
       statusBox.innerHTML = htmlMsg;
 
     } catch (err) {
