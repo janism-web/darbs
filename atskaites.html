@@ -139,15 +139,15 @@
   <header class="m3-top-app-bar">
     <div class="m3-top-bar-left">
       <a href="index.html" class="m3-icon-btn" title="Atpakaļ uz sākumlapu" aria-label="Atpakaļ">
-        <svg class="m3-svg" aria-hidden="true"><use href="#i-back"/></svg>
+        <svg width="24" height="24" class="m3-svg" aria-hidden="true"><use href="#i-back"/></svg>
       </a>
       <div class="m3-top-bar-title">
-        <svg class="m3-svg" style="color: var(--md-sys-color-primary);" aria-hidden="true"><use href="#i-analytics"/></svg>
+        <svg width="24" height="24" class="m3-svg" style="color: var(--md-sys-color-primary);" aria-hidden="true"><use href="#i-analytics"/></svg>
         <span>Pārdošanas atskaites</span>
       </div>
     </div>
     <button type="button" class="m3-icon-btn" id="themeToggleBtn" aria-pressed="false" onclick="toggleM3Theme()" title="Pārslēgt gaišo / tumšo režīmu" aria-label="Pārslēgt motīvu">
-      <svg class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
+      <svg width="24" height="24" class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
     </button>
   </header>
 
@@ -161,13 +161,13 @@
       <!-- M3 Segmented Buttons (48dp touch height + checkmark) -->
       <div class="m3-segmented-group" role="tablist">
         <button type="button" class="m3-segment-btn active" id="tabGenBtn" onclick="switchTab('gen')">
-          <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
-          <svg class="m3-svg m3-svg-sm m3-segment-icon" aria-hidden="true"><use href="#i-table"/></svg>
+          <svg width="18" height="18" class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
+          <svg width="18" height="18" class="m3-svg m3-svg-sm m3-segment-icon" aria-hidden="true"><use href="#i-table"/></svg>
           <span>Ģenerēt</span>
         </button>
         <button type="button" class="m3-segment-btn" id="tabPrintBtn" onclick="switchTab('print')">
-          <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
-          <svg class="m3-svg m3-svg-sm m3-segment-icon" aria-hidden="true"><use href="#i-print"/></svg>
+          <svg width="18" height="18" class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
+          <svg width="18" height="18" class="m3-svg m3-svg-sm m3-segment-icon" aria-hidden="true"><use href="#i-print"/></svg>
           <span>Drukāt</span>
         </button>
       </div>
@@ -179,7 +179,7 @@
             <label class="m3-field-label" for="kodsFile">1. PRODUKTU KODU FAILS (KODI / KODS)</label>
             <div class="m3-dropzone" id="kodsDropArea" onclick="document.getElementById('kodsFile').click()">
               <div class="m3-dropzone-info">
-                <svg class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-tag"/></svg>
+                <svg width="24" height="24" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-tag"/></svg>
                 <div class="m3-dropzone-text-wrap">
                   <span class="m3-file-name" id="kodsFileName">Nav izvēlēts fails</span>
                   <span class="m3-file-sub" id="kodsFileNameSub">Atbalsta .xlsx un .xls failus</span>
@@ -187,7 +187,7 @@
               </div>
               <div class="m3-dropzone-actions">
                 <button type="button" class="m3-clear-file-btn" id="kodsFileClear" onclick="clearSingleInput(event, 'kodsFile', 'kodsFileName', 'Nav izvēlēts fails')" title="Noņemt failu" aria-label="Noņemt failu">
-                  <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-close"/></svg>
+                  <svg width="20" height="20" class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <button type="button" class="m3-btn-tonal">Izvēlēties</button>
               </div>
@@ -199,7 +199,7 @@
             <label class="m3-field-label" for="realizFile">2. REALIZĀCIJAS DATU FAILS (REALIZ)</label>
             <div class="m3-dropzone" id="realizDropArea" onclick="document.getElementById('realizFile').click()">
               <div class="m3-dropzone-info">
-                <svg class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-table"/></svg>
+                <svg width="24" height="24" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-table"/></svg>
                 <div class="m3-dropzone-text-wrap">
                   <span class="m3-file-name" id="realizFileName">Nav izvēlēts fails</span>
                   <span class="m3-file-sub" id="realizFileNameSub">Atbalsta .xlsx un .xls failus</span>
@@ -207,7 +207,7 @@
               </div>
               <div class="m3-dropzone-actions">
                 <button type="button" class="m3-clear-file-btn" id="realizFileClear" onclick="clearSingleInput(event, 'realizFile', 'realizFileName', 'Nav izvēlēts fails')" title="Noņemt failu" aria-label="Noņemt failu">
-                  <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-close"/></svg>
+                  <svg width="20" height="20" class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-close"/></svg>
                 </button>
                 <button type="button" class="m3-btn-tonal">Izvēlēties</button>
               </div>
@@ -222,12 +222,12 @@
 
         <div class="m3-actions-row">
           <div class="m3-chip">
-            <svg class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
+            <svg width="18" height="18" class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
             <span>Dati paliek tikai jūsu ierīcē</span>
           </div>
 
           <button type="button" class="m3-btn-filled" id="generateBtn" onclick="processFiles()">
-            <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-download"/></svg>
+            <svg width="20" height="20" class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-download"/></svg>
             <span>Ģenerēt un lejupielādēt</span>
           </button>
         </div>
@@ -242,7 +242,7 @@
             <label class="m3-field-label" for="printFilesInput">DRUKAS RINDA: .XLSX / .XLS / .XLSM / .XLSB</label>
             <div class="m3-dropzone" id="printDropArea" onclick="document.getElementById('printFilesInput').click()">
               <div class="m3-dropzone-info">
-                <svg class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                <svg width="24" height="24" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-folder"/></svg>
                 <div class="m3-dropzone-text-wrap">
                   <span class="m3-file-name" id="printFilesLabel">Ievelciet failus šeit vai izvēlieties</span>
                   <span class="m3-file-sub">Faili tiek pievienoti rindai; drukā visas lapas (sheet)</span>
@@ -271,12 +271,12 @@
 
         <div class="m3-actions-row">
           <div class="m3-chip">
-            <svg class="m3-svg m3-svg-sm" aria-hidden="true"><use href="#i-doc"/></svg>
+            <svg width="18" height="18" class="m3-svg m3-svg-sm" aria-hidden="true"><use href="#i-doc"/></svg>
             <span>Katrs sheet = tieši 1 A4 lapa (lielie tiek samazināti)</span>
           </div>
 
           <button type="button" class="m3-btn-filled" id="printAllBtn" onclick="printSelectedWorkbooks()">
-            <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-print"/></svg>
+            <svg width="20" height="20" class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-print"/></svg>
             <span>Drukāt visus sheet-us</span>
           </button>
         </div>
@@ -401,7 +401,7 @@
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'm3-clear-file-btn visible';
       btn.title = 'Noņemt'; btn.setAttribute('aria-label', 'Noņemt ' + f.name);
-      btn.innerHTML = '<svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-close"/></svg>';
+      btn.innerHTML = '<svg width="20" height="20" class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-close"/></svg>';
       btn.onclick = () => removeFromPrintQueue(i);
       li.append(name, size, btn);
       selectedPrintList.appendChild(li);

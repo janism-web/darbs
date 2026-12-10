@@ -1,4 +1,4 @@
-const CACHE_NAME = 'darba-riki-m3-v10';
+const CACHE_NAME = 'darba-riki-m3-v11';
 const ASSETS = [
   './',
   './index.html',

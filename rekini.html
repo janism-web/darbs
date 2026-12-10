@@ -60,15 +60,15 @@
   <header class="m3-top-app-bar">
     <div class="m3-top-bar-left">
       <a href="index.html" class="m3-icon-btn" title="Atpakaļ uz sākumlapu" aria-label="Atpakaļ">
-        <svg class="m3-svg" aria-hidden="true"><use href="#i-back"/></svg>
+        <svg width="24" height="24" class="m3-svg" aria-hidden="true"><use href="#i-back"/></svg>
       </a>
       <div class="m3-top-bar-title">
-        <svg class="m3-svg" style="color: var(--md-sys-color-tertiary);" aria-hidden="true"><use href="#i-receipt"/></svg>
+        <svg width="24" height="24" class="m3-svg" style="color: var(--md-sys-color-tertiary);" aria-hidden="true"><use href="#i-receipt"/></svg>
         <span>PDF rēķinu korektors</span>
       </div>
     </div>
     <button type="button" class="m3-icon-btn" id="themeToggleBtn" aria-pressed="false" onclick="toggleM3Theme()" title="Pārslēgt gaišo / tumšo režīmu" aria-label="Pārslēgt motīvu">
-      <svg class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
+      <svg width="24" height="24" class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
     </button>
   </header>
 
@@ -84,15 +84,15 @@
           <label class="m3-field-label" for="ligumaNr">1. LĪGUMA NUMURS (ZEM PIRCĒJA ADRESES)</label>
           <div class="m3-segmented-group" role="group" aria-label="Līguma veids" style="margin-bottom: 12px;">
             <button type="button" class="m3-segment-btn active" id="btnLigRS" onclick="selectContractPreset('rs')">
-              <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
+              <svg width="18" height="18" class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
               <span>RS</span>
             </button>
             <button type="button" class="m3-segment-btn" id="btnLigCTD" onclick="selectContractPreset('ctd')">
-              <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
+              <svg width="18" height="18" class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
               <span>CTD</span>
             </button>
             <button type="button" class="m3-segment-btn" id="btnLigCits" onclick="selectContractPreset('cits')">
-              <svg class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
+              <svg width="18" height="18" class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
               <span>Cits</span>
             </button>
           </div>
@@ -103,7 +103,7 @@
           <label class="m3-field-label" for="fileInput">2. PDF RĒĶINU FAILI</label>
           <div class="m3-dropzone" id="dropzone">
             <div class="m3-dropzone-info">
-              <svg class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-pdf"/></svg>
+              <svg width="24" height="24" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-pdf"/></svg>
               <div class="m3-dropzone-text-wrap">
                 <span class="m3-file-name">Izvēlieties PDF rēķinus</span>
                 <span class="m3-file-sub" id="pdfDropSub">Var izvēlēties vienu vai vairākus PDF failus</span>
@@ -125,17 +125,17 @@
 
       <div class="m3-actions-row">
         <div class="m3-chip">
-          <svg class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
+          <svg width="18" height="18" class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
           <span>100% lokāla apstrāde pārlūkā</span>
         </div>
 
         <div class="m3-btn-group">
           <button type="button" class="m3-btn-outlined" id="btnClear" style="display:none;">
-            <svg class="m3-svg m3-svg-sm" aria-hidden="true"><use href="#i-clear"/></svg>
+            <svg width="18" height="18" class="m3-svg m3-svg-sm" aria-hidden="true"><use href="#i-clear"/></svg>
             <span>Notīrīt</span>
           </button>
           <button type="button" class="m3-btn-filled" id="btnProcess" disabled>
-            <svg class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-magic"/></svg>
+            <svg width="20" height="20" class="m3-svg m3-svg-md" aria-hidden="true"><use href="#i-magic"/></svg>
             <span>Apstrādāt un lejupielādēt</span>
           </button>
         </div>
