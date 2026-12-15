@@ -13,12 +13,6 @@
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
 
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="lv_LV" />
-  <meta property="og:title" content="Darba rīku portāls" />
-  <meta property="og:description" content="Pārdošanas atskaišu veidotājs un PDF rēķinu korektors ar 100% lokālu apstrādi." />
-  <meta property="og:image" content="icon-512.png" />
-
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -29,94 +23,123 @@
   <script src="m3-icons.js" defer></script>
   <script src="portal.js" defer></script>
   <style>
-    /* Viena ekrāna (Single-Viewport) izkārtojums bez vertikālās ritināšanas uz Android un Win11 */
+    /* Stingrs viena ekrāna (Zero-Scroll) izkārtojums Android un Windows 11 */
     html, body {
-      height: 100dvh;
-      max-height: 100dvh;
-      overflow-x: hidden;
+      height: 100%;
+      height: 100svh;
+      max-height: 100svh;
+      overflow: hidden;
     }
 
     body.m3-portal-page {
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
+      justify-content: space-between;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     .m3-portal-page .m3-top-app-bar {
-      min-height: 56px;
-      padding: calc(4px + env(safe-area-inset-top, 0px)) 16px 4px;
+      min-height: 48px;
+      height: calc(48px + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 12px 0;
       flex-shrink: 0;
     }
 
+    .m3-portal-page .m3-top-bar-title {
+      font-size: 18px;
+      gap: 8px;
+    }
+
     .m3-portal-main {
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-      min-height: 0;
     }
 
     .m3-portal-sheet {
       background-color: var(--md-sys-color-surface-container-low);
       border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: var(--md-sys-shape-corner-extra-large);
-      padding: clamp(16px, 2.8vh, 24px);
+      border-radius: 20px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: clamp(12px, 2vh, 18px);
+      gap: 10px;
+      max-height: 100%;
+      overflow: hidden;
     }
 
     .m3-portal-header {
       margin: 0;
+      flex-shrink: 0;
     }
 
     .m3-portal-title {
-      font-size: clamp(20px, 2.8vh, 26px);
+      font-size: 19px;
       font-weight: 500;
-      line-height: 1.25;
+      line-height: 1.2;
       color: var(--md-sys-color-on-surface);
-      margin-bottom: 4px;
+      margin: 0 0 2px;
     }
 
     .m3-portal-subtitle {
-      font-size: 14px;
-      line-height: 1.35;
+      font-size: 13px;
+      line-height: 1.25;
       color: var(--md-sys-color-on-surface-variant);
+      margin: 0;
     }
 
     .m3-portal-list {
       list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: clamp(10px, 1.8vh, 16px);
+      grid-template-columns: 1fr;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    @media (min-width: 640px) {
+      .m3-portal-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .m3-portal-sheet {
+        padding: 22px;
+        gap: 16px;
+        border-radius: 24px;
+      }
+      .m3-portal-title {
+        font-size: 24px;
+        margin-bottom: 4px;
+      }
+      .m3-portal-subtitle {
+        font-size: 14px;
+      }
     }
 
     .m3-tool-card {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 14px;
-      min-height: 76px;
+      gap: 12px;
+      min-height: 64px;
       background-color: var(--md-sys-color-surface-container);
       border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: var(--md-sys-shape-corner-large);
-      padding: clamp(14px, 2vh, 20px);
+      border-radius: 16px;
+      padding: 12px 14px;
       transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
                   background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-                  box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+                  border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
     }
 
     .m3-tool-card:hover,
     .m3-tool-card:focus-within {
-      transform: translateY(-2px);
       background-color: var(--md-sys-color-surface-container-high);
       border-color: var(--md-sys-color-primary);
-      box-shadow: var(--md-sys-elevation-2);
     }
 
     .m3-tool-card:active {
@@ -124,9 +147,9 @@
     }
 
     .m3-tool-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--md-sys-shape-corner-medium);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background-color: var(--md-sys-color-primary-container);
       color: var(--md-sys-color-on-primary-container);
       display: flex;
@@ -149,15 +172,16 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
+      gap: 6px;
+      margin-bottom: 2px;
     }
 
     .m3-tool-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 500;
-      line-height: 1.25;
+      line-height: 1.2;
       color: var(--md-sys-color-on-surface);
+      margin: 0;
     }
 
     .m3-tool-link {
@@ -169,14 +193,14 @@
       content: '';
       position: absolute;
       inset: 0;
-      border-radius: var(--md-sys-shape-corner-large);
+      border-radius: 16px;
     }
 
     .m3-recent-pill {
       display: none;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 500;
-      padding: 2px 8px;
+      padding: 1px 7px;
       border-radius: var(--md-sys-shape-corner-full);
       background-color: var(--md-sys-color-secondary-container);
       color: var(--md-sys-color-on-secondary-container);
@@ -187,13 +211,35 @@
     }
 
     .m3-tool-desc {
-      font-size: 13px;
-      line-height: 1.38;
+      font-size: 12.5px;
+      line-height: 1.3;
       color: var(--md-sys-color-on-surface-variant);
+      margin: 0;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .m3-tool-card {
+        padding: 18px;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .m3-tool-badge {
+        width: 48px;
+        height: 48px;
+      }
+      .m3-tool-title {
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+      .m3-tool-desc {
+        font-size: 13.5px;
+        line-height: 1.4;
+        -webkit-line-clamp: 3;
+      }
     }
 
     .m3-tool-chevron {
@@ -205,63 +251,35 @@
     }
 
     .m3-portal-footer {
-      padding-top: clamp(10px, 1.5vh, 14px);
+      padding-top: 8px;
       border-top: 1px solid var(--md-sys-color-outline-variant);
       display: flex;
       justify-content: center;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      flex-shrink: 0;
     }
 
-    /* Kompakts režīms šauriem vai zemiem telefoniem (Android portrets / ainava) */
-    @media (max-width: 600px) {
-      .m3-portal-main {
-        padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-      }
+    .m3-portal-footer .m3-chip {
+      min-height: 28px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+    }
 
-      .m3-portal-sheet {
-        padding: 16px 14px;
-        border-radius: 22px;
-        gap: 12px;
-      }
-
-      .m3-portal-title {
-        font-size: 20px;
-      }
-
+    /* Ekstra kompakts režīms ļoti maziem ekrāniem vai lielam sistēmas šriftam */
+    @media (max-height: 540px) {
       .m3-portal-subtitle {
-        font-size: 13px;
-      }
-
-      .m3-tool-card {
-        padding: 14px;
-        gap: 12px;
-        align-items: flex-start;
-      }
-
-      .m3-tool-title {
-        font-size: 16px;
-      }
-
-      .m3-tool-desc {
-        font-size: 12.5px;
-        line-height: 1.35;
-      }
-    }
-
-    @media (max-height: 620px) {
-      .m3-portal-subtitle,
-      .m3-tool-desc {
-        -webkit-line-clamp: 2;
+        display: none;
       }
       .m3-portal-sheet {
-        padding: 12px 16px;
-        gap: 10px;
+        padding: 10px 12px;
+        gap: 8px;
       }
       .m3-tool-card {
-        padding: 10px 14px;
-        min-height: 64px;
+        padding: 8px 12px;
+        min-height: 54px;
+      }
+      .m3-tool-desc {
+        -webkit-line-clamp: 1;
       }
     }
   </style>
@@ -271,12 +289,12 @@
   <header class="m3-top-app-bar">
     <div class="m3-top-bar-left">
       <div class="m3-top-bar-title">
-        <svg width="24" height="24" class="m3-svg" style="color: var(--md-sys-color-primary);" aria-hidden="true"><use href="#i-apps"/></svg>
+        <svg width="22" height="22" class="m3-svg" style="color: var(--md-sys-color-primary);" aria-hidden="true"><use href="#i-apps"/></svg>
         <span>Darba rīku portāls</span>
       </div>
     </div>
     <button type="button" class="m3-icon-btn" id="themeToggleBtn" title="Pārslēgt gaišo vai tumšo režīmu" aria-label="Pārslēgt gaišo vai tumšo režīmu" aria-pressed="false">
-      <svg width="24" height="24" class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
+      <svg width="22" height="22" class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
     </button>
   </header>
 
@@ -290,48 +308,48 @@
       <ul class="m3-portal-list" aria-label="Darba moduļi">
         <li class="m3-tool-card">
           <div class="m3-tool-badge" aria-hidden="true">
-            <svg width="26" height="26" class="m3-svg m3-svg-lg"><use href="#i-analytics"/></svg>
+            <svg width="24" height="24" class="m3-svg"><use href="#i-analytics"/></svg>
           </div>
           <div class="m3-tool-body">
             <div class="m3-tool-title-row">
               <h2 class="m3-tool-title">
-                <a href="./atskaites.html" class="m3-tool-link" data-module="atskaites">Pārdošanas atskaites</a>
+                <a href="atskaites.html" class="m3-tool-link" data-module="atskaites">Pārdošanas atskaites</a>
               </h2>
               <span class="m3-recent-pill" id="recent-atskaites">Pēdējais</span>
             </div>
             <p class="m3-tool-desc">
-              Atskaišu ģenerēšana no KODI un REALIZ failiem un vairāku Excel darba lapu drukāšana uz A4.
+              Atskaišu ģenerēšana no KODI un REALIZ failiem un Excel darba lapu drukāšana uz A4.
             </p>
           </div>
           <span class="m3-tool-chevron" aria-hidden="true">
-            <svg width="24" height="24" class="m3-svg"><use href="#i-chevron"/></svg>
+            <svg width="22" height="22" class="m3-svg"><use href="#i-chevron"/></svg>
           </span>
         </li>
 
         <li class="m3-tool-card">
           <div class="m3-tool-badge tertiary" aria-hidden="true">
-            <svg width="26" height="26" class="m3-svg m3-svg-lg"><use href="#i-receipt"/></svg>
+            <svg width="24" height="24" class="m3-svg"><use href="#i-receipt"/></svg>
           </div>
           <div class="m3-tool-body">
             <div class="m3-tool-title-row">
               <h2 class="m3-tool-title">
-                <a href="./rekini.html" class="m3-tool-link" data-module="rekini">PDF rēķinu korektors</a>
+                <a href="rekini.html" class="m3-tool-link" data-module="rekini">PDF rēķinu korektors</a>
               </h2>
               <span class="m3-recent-pill" id="recent-rekini">Pēdējais</span>
             </div>
             <p class="m3-tool-desc">
-              Automātiska PDF rēķinu tīrīšana, līguma numura pievienošana, tabulas izlīdzināšana un summu pārbaude.
+              Automātiska PDF rēķinu tīrīšana, līguma Nr. pievienošana un summu pārbaude.
             </p>
           </div>
           <span class="m3-tool-chevron" aria-hidden="true">
-            <svg width="24" height="24" class="m3-svg"><use href="#i-chevron"/></svg>
+            <svg width="22" height="22" class="m3-svg"><use href="#i-chevron"/></svg>
           </span>
         </li>
       </ul>
 
       <footer class="m3-portal-footer">
         <div class="m3-chip">
-          <svg width="18" height="18" class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
+          <svg width="16" height="16" class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
           <span>100% lokāla failu apstrāde jūsu ierīcē</span>
         </div>
       </footer>
