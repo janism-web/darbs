@@ -1,6 +1,17 @@
-# Darba rīku portāls (Material 3 PWA — v10)
+# Darba rīku portāls (PWA)
 
-## Uzlabojumi (v10)
-- **Iebūvēti SVG simboli (`m3-icons.js`):** Visas ikonas visās 3 lapās (`index.html`, `atskaites.html`, `rekini.html`) ielādējas 0 ms laikā bez ārējā Material Symbols fonta (novēršot neapstrādātu angļu vārdu rādīšanos un ekrānlasītāju troksni).
-- **Android Ergonomika un Accessibility:** Semantisks darba moduļu saraksts ar stieptām saitēm, pēdējā izmantotā moduļa birka, dinamisks `<meta name="theme-color">` režīmiem, haptiskā atgriezeniskā saite (`navigator.vibrate`) un `:focus-visible` rāmji.
-- **Service Worker (`sw.js`):** Atjaunināts kešs uz `darba-riki-m3-v10` (iekļaujot `m3-icons.js`).
+Modernizēta, droša un bezsaistē strādājoša (PWA) sākumlapa portālam `janism-web.github.io/darbs/`.
+
+## Iekļautie faili
+
+- `index.html` — Semantiska HTML5 struktūra ar CSP drošības galveni un pieejamības (a11y) marķējumu.
+- `style.css` — Google Material Design 3 (Material You) dizaina sistēma ar automātisku gaišo un tumšo motīvu.
+- `app.js` — Moduļu meklēšana, kategoriju filtri, izlases saglabāšana, pēdējā atvērtā moduļa izsekošana un PWA instalēšanas atbalsts.
+- `manifest.json` & `icon.svg` — PWA konfigurācija un ikona instalēšanai ierīcē.
+- `sw.js` — Service Worker kešatmiņas stratēģija darbam bezsaistē.
+
+## Publicēšana uz GitHub Pages
+
+1. Atarhivējiet visus ZIP failā esošos failus projekta saknes mapē (vai `/darbs/` direktorijā).
+2. Augšupielādējiet izmaiņas GitHub repozitorijā (`git push`).
+3. Pārliecinieties, ka GitHub Pages iestatījumos ir aktivizēts HTTPS.
