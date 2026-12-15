@@ -20,9 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  
 
-  <!-- pdf-lib, fontkit, JSZip un apstrādes kodols -->
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -37,20 +35,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .m3-btn-group {
       display: flex;
-      gap: 12px;
+      gap: 8px;
       flex: 1;
       justify-content: flex-end;
     }
     @media (max-width: 600px) {
       .m3-btn-group {
-        flex-direction: column-reverse;
         width: 100%;
+      }
+      .m3-btn-group .m3-btn-filled {
+        flex: 1;
       }
     }
   </style>
@@ -63,26 +63,26 @@
         <svg width="24" height="24" class="m3-svg" aria-hidden="true"><use href="#i-back"/></svg>
       </a>
       <div class="m3-top-bar-title">
-        <svg width="24" height="24" class="m3-svg" style="color: var(--md-sys-color-tertiary);" aria-hidden="true"><use href="#i-receipt"/></svg>
+        <svg width="22" height="22" class="m3-svg" style="color: var(--md-sys-color-tertiary);" aria-hidden="true"><use href="#i-receipt"/></svg>
         <span>PDF rēķinu korektors</span>
       </div>
     </div>
     <button type="button" class="m3-icon-btn" id="themeToggleBtn" aria-pressed="false" onclick="toggleM3Theme()" title="Pārslēgt gaišo / tumšo režīmu" aria-label="Pārslēgt motīvu">
-      <svg width="24" height="24" class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
+      <svg width="22" height="22" class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
     </button>
   </header>
 
   <main class="m3-main-wrapper">
     <div class="m3-surface-sheet">
       <div class="m3-headline-group">
-        <h1 class="m3-headline-medium">PDF Rēķinu Automātiskais Korektors</h1>
-        <p class="m3-body-medium">Izdzēš svītrkodu, saņēmēju datus un periodus iekavās, pievieno līguma numuru, apvieno tabulas, pārbauda summas un paceļ apakšējo bloku.</p>
+        <h1 class="m3-headline-medium">Automātiskais rēķinu korektors</h1>
+        <p class="m3-body-medium">Izdzēš svītrkodu, saņēmēju un periodus, pievieno līguma Nr., apvieno tabulas un pārbauda summas.</p>
       </div>
 
       <div class="m3-card-filled">
         <div>
           <label class="m3-field-label" for="ligumaNr">1. LĪGUMA NUMURS (ZEM PIRCĒJA ADRESES)</label>
-          <div class="m3-segmented-group" role="group" aria-label="Līguma veids" style="margin-bottom: 12px;">
+          <div class="m3-segmented-group" role="group" aria-label="Līguma veids" style="margin-bottom: 8px;">
             <button type="button" class="m3-segment-btn active" id="btnLigRS" onclick="selectContractPreset('rs')">
               <svg width="18" height="18" class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
               <span>RS</span>
@@ -103,14 +103,14 @@
           <label class="m3-field-label" for="fileInput">2. PDF RĒĶINU FAILI</label>
           <div class="m3-dropzone" id="dropzone">
             <div class="m3-dropzone-info">
-              <svg width="24" height="24" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-pdf"/></svg>
+              <svg width="22" height="22" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-pdf"/></svg>
               <div class="m3-dropzone-text-wrap">
                 <span class="m3-file-name">Izvēlieties PDF rēķinus</span>
-                <span class="m3-file-sub" id="pdfDropSub">Var izvēlēties vienu vai vairākus PDF failus</span>
+                <span class="m3-file-sub" id="pdfDropSub">Viens vai vairāki PDF faili</span>
               </div>
             </div>
             <div class="m3-dropzone-actions">
-              <button type="button" class="m3-btn-tonal">Izvēlēties PDF</button>
+              <button type="button" class="m3-btn-tonal">Izvēlēties</button>
             </div>
           </div>
           <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple />
@@ -125,7 +125,7 @@
 
       <div class="m3-actions-row">
         <div class="m3-chip">
-          <svg width="18" height="18" class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
+          <svg width="16" height="16" class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
           <span>100% lokāla apstrāde pārlūkā</span>
         </div>
 
@@ -186,7 +186,6 @@
       document.getElementById("btnLigCits").classList.toggle("active", val !== CONTRACT_PRESETS.rs && val !== CONTRACT_PRESETS.ctd);
     }
 
-
     let selectedFiles = [];
 
     dropzone.addEventListener("click", () => fileInput.click());
@@ -221,7 +220,7 @@
 
     function renderFileList() {
       if (selectedFiles.length === 0) {
-        fileListEl.style.display = "none"; if(dropSub) dropSub.textContent = "Var izvēlēties vienu vai vairākus PDF failus";
+        fileListEl.style.display = "none"; if(dropSub) dropSub.textContent = "Viens vai vairāki PDF faili";
         btnClear.style.display = "none";
         btnProcess.disabled = true;
         return;

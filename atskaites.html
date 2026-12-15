@@ -20,7 +20,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  
 
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -37,9 +36,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 6px;
+    }
+
+    .print-queue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .print-copies-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     #printMount { display: none; }
@@ -105,7 +118,6 @@
       text-align: right;
     }
 
-
     @media print {
       @page {
         size: A4 portrait;
@@ -130,7 +142,6 @@
         display: block !important;
         width: 100%;
       }
-
     }
   </style>
 </head>
@@ -142,23 +153,23 @@
         <svg width="24" height="24" class="m3-svg" aria-hidden="true"><use href="#i-back"/></svg>
       </a>
       <div class="m3-top-bar-title">
-        <svg width="24" height="24" class="m3-svg" style="color: var(--md-sys-color-primary);" aria-hidden="true"><use href="#i-analytics"/></svg>
+        <svg width="22" height="22" class="m3-svg" style="color: var(--md-sys-color-primary);" aria-hidden="true"><use href="#i-analytics"/></svg>
         <span>Pārdošanas atskaites</span>
       </div>
     </div>
     <button type="button" class="m3-icon-btn" id="themeToggleBtn" aria-pressed="false" onclick="toggleM3Theme()" title="Pārslēgt gaišo / tumšo režīmu" aria-label="Pārslēgt motīvu">
-      <svg width="24" height="24" class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
+      <svg width="22" height="22" class="m3-svg" aria-hidden="true"><use id="themeIconUse" href="#i-dark"/></svg>
     </button>
   </header>
 
   <main class="m3-main-wrapper">
     <div class="m3-surface-sheet">
       <div class="m3-headline-group">
-        <h1 class="m3-headline-medium">Pārdošanas atskaišu veidotājs</h1>
-        <p class="m3-body-medium">Ģenerējiet apvienotās Excel atskaites pa darba lapām (sheet) vai nosūtiet gatavos failus uz A4 izdruku / PDF saglabāšanu.</p>
+        <h1 class="m3-headline-medium">Atskaišu veidotājs</h1>
+        <p class="m3-body-medium">Ģenerējiet apvienotās Excel atskaites pa lapām (sheet) vai drukājiet failus uz A4.</p>
       </div>
 
-      <!-- M3 Segmented Buttons (48dp touch height + checkmark) -->
+      <!-- M3 Segmented Buttons -->
       <div class="m3-segmented-group" role="tablist">
         <button type="button" class="m3-segment-btn active" id="tabGenBtn" onclick="switchTab('gen')">
           <svg width="18" height="18" class="m3-svg m3-svg-sm m3-segment-check" aria-hidden="true"><use href="#i-check"/></svg>
@@ -179,10 +190,10 @@
             <label class="m3-field-label" for="kodsFile">1. PRODUKTU KODU FAILS (KODI / KODS)</label>
             <div class="m3-dropzone" id="kodsDropArea" onclick="document.getElementById('kodsFile').click()">
               <div class="m3-dropzone-info">
-                <svg width="24" height="24" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-tag"/></svg>
+                <svg width="22" height="22" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-tag"/></svg>
                 <div class="m3-dropzone-text-wrap">
                   <span class="m3-file-name" id="kodsFileName">Nav izvēlēts fails</span>
-                  <span class="m3-file-sub" id="kodsFileNameSub">Atbalsta .xlsx un .xls failus</span>
+                  <span class="m3-file-sub" id="kodsFileNameSub">Atbalsta .xlsx un .xls</span>
                 </div>
               </div>
               <div class="m3-dropzone-actions">
@@ -199,10 +210,10 @@
             <label class="m3-field-label" for="realizFile">2. REALIZĀCIJAS DATU FAILS (REALIZ)</label>
             <div class="m3-dropzone" id="realizDropArea" onclick="document.getElementById('realizFile').click()">
               <div class="m3-dropzone-info">
-                <svg width="24" height="24" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-table"/></svg>
+                <svg width="22" height="22" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-table"/></svg>
                 <div class="m3-dropzone-text-wrap">
                   <span class="m3-file-name" id="realizFileName">Nav izvēlēts fails</span>
-                  <span class="m3-file-sub" id="realizFileNameSub">Atbalsta .xlsx un .xls failus</span>
+                  <span class="m3-file-sub" id="realizFileNameSub">Atbalsta .xlsx un .xls</span>
                 </div>
               </div>
               <div class="m3-dropzone-actions">
@@ -222,7 +233,7 @@
 
         <div class="m3-actions-row">
           <div class="m3-chip">
-            <svg width="18" height="18" class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
+            <svg width="16" height="16" class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
             <span>Dati paliek tikai jūsu ierīcē</span>
           </div>
 
@@ -239,40 +250,40 @@
       <div class="tab-panel" id="panelPrint">
         <div class="m3-card-filled">
           <div>
-            <label class="m3-field-label" for="printFilesInput">DRUKAS RINDA: .XLSX / .XLS / .XLSM / .XLSB</label>
+            <label class="m3-field-label" for="printFilesInput">DRUKAS RINDA (.XLSX / .XLS / .XLSM / .XLSB)</label>
             <div class="m3-dropzone" id="printDropArea" onclick="document.getElementById('printFilesInput').click()">
               <div class="m3-dropzone-info">
-                <svg width="24" height="24" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-folder"/></svg>
+                <svg width="22" height="22" class="m3-svg m3-dropzone-icon" aria-hidden="true"><use href="#i-folder"/></svg>
                 <div class="m3-dropzone-text-wrap">
-                  <span class="m3-file-name" id="printFilesLabel">Ievelciet failus šeit vai izvēlieties</span>
-                  <span class="m3-file-sub">Faili tiek pievienoti rindai; drukā visas lapas (sheet)</span>
+                  <span class="m3-file-name" id="printFilesLabel">Izvēlieties Excel failus</span>
+                  <span class="m3-file-sub">Drukā visas lapas (sheet) uz A4</span>
                 </div>
               </div>
               <div class="m3-dropzone-actions">
-                <button type="button" class="m3-btn-tonal">Pievienot failus</button>
+                <button type="button" class="m3-btn-tonal">Pievienot</button>
               </div>
             </div>
             <input type="file" id="printFilesInput" accept=".xlsx,.xls,.xlsm,.xlsb,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple />
           </div>
 
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <div class="print-queue-header">
               <label class="m3-field-label" style="margin:0" id="queueLabel">Drukas rinda (0)</label>
-              <button type="button" class="m3-btn-tonal" onclick="clearPrintQueue()">Notīrīt sarakstu</button>
+              <button type="button" class="m3-btn-tonal" style="min-height:32px; padding:0 12px; font-size:12px;" onclick="clearPrintQueue()">Notīrīt</button>
             </div>
             <ul class="m3-file-list" id="selectedPrintList"></ul>
           </div>
 
-          <div>
-            <label class="m3-field-label" for="copiesSelect">KOPIJAS</label>
-            <select id="copiesSelect" class="m3-outlined-input" style="max-width:120px"></select>
+          <div class="print-copies-row">
+            <label class="m3-field-label" style="margin:0" for="copiesSelect">KOPIJAS (KATRS SHEET = 1 A4 LAPA)</label>
+            <select id="copiesSelect" class="m3-outlined-input" style="max-width:96px; min-height:40px; padding:6px 10px;"></select>
           </div>
         </div>
 
         <div class="m3-actions-row">
           <div class="m3-chip">
-            <svg width="18" height="18" class="m3-svg m3-svg-sm" aria-hidden="true"><use href="#i-doc"/></svg>
-            <span>Katrs sheet = tieši 1 A4 lapa (lielie tiek samazināti)</span>
+            <svg width="16" height="16" class="m3-svg m3-svg-sm" style="color: var(--md-sys-color-success);" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span>Dati paliek tikai jūsu ierīcē</span>
           </div>
 
           <button type="button" class="m3-btn-filled" id="printAllBtn" onclick="printSelectedWorkbooks()">
@@ -289,7 +300,6 @@
   <div id="printMount"></div>
 
   <script>
-
   function clearSingleInput(event, inputId, labelId, defaultText) {
     event.stopPropagation();
     const inp = document.getElementById(inputId);
@@ -301,13 +311,12 @@
       lbl.textContent = defaultText;
       lbl.classList.remove('selected');
     }
-    if (sub) sub.textContent = 'Atbalsta .xlsx un .xls failus';
+    if (sub) sub.textContent = 'Atbalsta .xlsx un .xls';
     if (clr) clr.classList.remove('visible');
   }
 
   window.addEventListener('DOMContentLoaded', () => { if (location.hash === '#print') switchTab('print'); });
 
-  // Ciļņu pārslēgšana
   function switchTab(tabName) {
     m3Haptic(8);
     document.getElementById('tabGenBtn').classList.toggle('active', tabName === 'gen');
@@ -316,7 +325,6 @@
     document.getElementById('panelPrint').classList.toggle('active', tabName === 'print');
   }
 
-  // Failu izvēles un Drag & Drop apstrāde (1 failam)
   function setupFileInput(inputId, dropAreaId, labelId) {
     const input = document.getElementById(inputId);
     const dropArea = document.getElementById(dropAreaId);
@@ -355,7 +363,6 @@
   setupFileInput('kodsFile', 'kodsDropArea', 'kodsFileName');
   setupFileInput('realizFile', 'realizDropArea', 'realizFileName');
 
-  // Drukas rinda (kā darbvirsmas printera programmā): faili krājas, tos var izņemt pa vienam
   const PRINT_EXT = /\.(xlsx|xls|xlsm|xlsb)$/i;
   const printInput = document.getElementById('printFilesInput');
   const printDropArea = document.getElementById('printDropArea');
@@ -371,7 +378,7 @@
       if (!printQueue.some(q => q.name === f.name && q.size === f.size && q.lastModified === f.lastModified)) printQueue.push(f);
     }
     renderPrintQueue();
-    if (skipped) m3Haptic(12); showM3Snackbar(`Izlaisti ${skipped} faili, kas nav Excel`);
+    if (skipped) { m3Haptic(12); showM3Snackbar(`Izlaisti ${skipped} faili, kas nav Excel`); }
   }
 
   function removeFromPrintQueue(i) { printQueue.splice(i, 1); renderPrintQueue(); }
@@ -435,7 +442,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Katru sheet ietilpina vienā A4 lapā: ja saturs lielāks, to proporcionāli samazina
   function fitSheetsToA4(pages) {
     const mount = document.getElementById('printMount');
     mount.style.cssText = 'display:block; position:absolute; left:-10000px; top:0; visibility:hidden;';
@@ -454,9 +460,6 @@
     return tiny;
   }
 
-  // =====================================================================
-  // MASVEIDA IZDRUKAS FUNKCIJA (Nolasa visus failus un visus to sheet-us)
-  // =====================================================================
   async function printSelectedWorkbooks() {
     const statusBox = document.getElementById('printStatusBox');
     const printMount = document.getElementById('printMount');
@@ -480,14 +483,12 @@
 
         for (const sheetName of workbook.SheetNames) {
           const sheet = workbook.Sheets[sheetName];
-          // Iegūstam formatētās vērtības (raw: false)
           const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
           if (!rows || rows.length === 0) continue;
 
           const pageDiv = document.createElement('div');
           pageDiv.className = 'print-sheet-page';
 
-          // Faila un lapas norāde augšējā stūrī (neuzkrītoša)
           const metaDiv = document.createElement('div');
           metaDiv.className = 'print-file-tag';
           metaDiv.textContent = `${file.name} — Lapa: ${sheetName}`;
@@ -504,7 +505,6 @@
               tr.className = 'report-header-row';
             }
 
-            // Vismaz 8 kolonnas (A-H), neko nenogriežot
             for (let c = 0; c < colCount; c++) {
               const td = document.createElement('td');
               const cellVal = rowData[c] !== undefined ? String(rowData[c]) : '';
@@ -537,7 +537,6 @@
           errors.push(`${file.name}: ${err.message || err}`);
         }
       }
-      // Kopijas: visa komplekta atkārtojumi pēc kārtas
       sheetPages.forEach(pg => printMount.appendChild(pg));
       const tiny = fitSheetsToA4(sheetPages);
       for (let c = 1; c < copies; c++) sheetPages.forEach(pg => printMount.appendChild(pg.cloneNode(true)));
@@ -551,7 +550,6 @@
       statusBox.className = 'm3-banner success'; statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); m3Haptic(12); showM3Snackbar('Sagatavots drukai');
       statusBox.innerHTML = `<strong>Sagatavots drukai!</strong> Kopā <strong>${totalSheetsCount}</strong> darba lapas no <strong>${printQueue.length}</strong> failiem × <strong>${copies}</strong> kopijas. Atveras drukas logs...` + (tiny ? `<p style="margin-top:8px">Uzmanību: ${tiny} lapas ir ļoti lielas un samazinātas zem 45%, teksts var būt grūti salasāms.</p>` : '') + (errors.length ? `<p style="margin-top:8px"><strong>Neizdevās nolasīt:</strong> ${errors.map(escapeHtml).join('<br>')}</p>` : '');
 
-      // Neliela aizture, lai pārlūks paspēj uzzīmēt tabulas pirms drukas dialoga atvēršanas
       setTimeout(() => {
         window.print();
       }, 250);
@@ -561,9 +559,6 @@
     }
   }
 
-  // =====================================================================
-  // ATSKAIŠU ĢENERĒŠANAS FUNKCIJAS (1. cilne)
-  // =====================================================================
   async function readExcelToArrays(file) {
     const buffer = await file.arrayBuffer();
     const workbook = XLSX.read(buffer, { type: 'array' });
@@ -632,7 +627,6 @@
     return records;
   }
 
-  // "1 200", "1 234,50", "1.234,50", "1,234.50", "12,5"; neskaidru vērtību noraida
   function parseNum(value) {
     if (typeof value === 'number') return value;
     let s = String(value ?? '').replace(/[\s€]/g, '').replace(/^\u2212/, '-');
@@ -642,7 +636,6 @@
     return /^-?(\d+(\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN;
   }
 
-  // Klientu grupas: viena vieta, kur tās labot
   function clientGroup(name) {
     const n = name.toLowerCase();
     if (['mūkusala', 'poligrāfijas', 'pnb print'].some(k => n.includes(k))) return 'tiraza';
@@ -1050,7 +1043,7 @@
   }
 
   function showError(msg, box) {
-    box.className = 'm3-banner error'; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });;
+    box.className = 'm3-banner error'; box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     box.innerHTML = `<strong>Kļūda:</strong> ${escapeHtml(msg)}`;
   }
 
